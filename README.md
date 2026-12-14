@@ -1,30 +1,74 @@
-# EDX's Terminal Number Game
-## Welcome to EDX'S Terminal Number Game! This simple Python script allows users to play a number guessing game right from their terminal. With just a few lines of code, you can enjoy a fun and interactive experience.
+<p align="center"><img src="docs/arcade-icon.png" alt="EDX Terminal Arcade icon" width="96"></p>
 
-# How to Play
-Clone or download the Python script main.py.
-Run the script using a Python interpreter in your terminal.
-Follow the on-screen instructions to guess the correct number between 1 and 6.
-You have 3 attempts to guess the correct number.
-Enter your guess when prompted. Make sure your input is a valid number between 1 and 6.
-# Example Usage
-python main.py
-#Features
-Simple and easy-to-understand gameplay.
-Customizable attempts: You can adjust the number of attempts allowed by modifying the loop in the code.
-Interactive splash screen: A welcoming splash screen greets players when they start the game.
-Code Overview
+<h1 align="center">EDX Terminal Arcade</h1>
 
-#The game is implemented in Python and consists of a single script, main.py. Here's a brief overview of how the code works:
+<p align="center">Small number games you play by typing, in a terminal. It started as <b>EDX's Terminal Number Game</b>, and that game is still here, word for word, as one cabinet in the arcade.<br>
+Play it <a href="https://arcade.etworks.xyz/">in your browser</a>, or run it in a real terminal with Python. No dependencies. Themed with <a href="https://github.com/Edx-X11/E_DX-Rose">E_DX Rose</a>.</p>
 
-The print_splash_screen() function displays a splash screen with a welcome message.
-A random number between 1 and 6 is generated using the random.randint() function.
-Players have 3 attempts to guess the correct number.
-A loop iterates through the attempts, prompting the user to enter their guess.
-Input validation ensures that only valid numeric guesses are accepted.
-If the guess is correct, the player wins and the game ends.
-If the guess is incorrect, the player receives feedback on whether their guess was too high or too low.
-If the player exhausts all attempts without guessing the correct number, they lose and the game ends.
+<p align="center">
+<a href="https://github.com/Edx-X11/edx-s-number-game/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Edx-X11/edx-s-number-game/ci.yml?branch=main&style=for-the-badge&labelColor=160c12&color=8fd6a5&label=build"></a>
+<a href="https://arcade.etworks.xyz/"><img alt="Website" src="https://img.shields.io/badge/play-arcade.etworks.xyz-e7a3ad?style=for-the-badge&labelColor=160c12"></a>
+<a href="https://github.com/Edx-X11/edx-s-number-game/wiki"><img alt="Wiki" src="https://img.shields.io/badge/wiki-read%20me-f3c1c9?style=for-the-badge&labelColor=160c12"></a>
+<a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-b9a0f0?style=for-the-badge&labelColor=160c12"></a>
+</p>
 
-# Contributions
-Contributions to improve the game are welcome! If you have any ideas for new features, enhancements, or bug fixes, feel free to submit a pull request or open an issue on GitHub.
+![EDX Terminal Arcade in the browser: the fetch card and a game of codebreaker](docs/screenshot.png)
+
+## The games
+
+| Command | What it is |
+| --- | --- |
+| `guess` | The original: a number from 1 to 6, three attempts, too high or too low. |
+| `hilo` | A die is rolled. Call the next roll higher or lower; a tie is safe, one wrong call ends the run. Build a streak. |
+| `code` | Codebreaker (Bulls and Cows). Crack four different digits in ten tries. ● is right and in place, ○ is right but elsewhere. |
+| `fetch` | A card about your computer with the E_DX moon and the Rose palette, in the style of [Gromfetch](https://gromfetch.etworks.xyz/). |
+| `scores` | Your bests: classic wins, longest higher-or-lower streak, fewest tries to crack a code. |
+
+The browser version also has `seed` (today's Minecraft seed from [RBI Seedgen](https://seeds.etworks.xyz/)), `progress` (the year so far, as in [EDX Days](https://days.etworks.xyz/)), `baa` (a link to today's [Daily Baa](https://guess.etworks.xyz/)), `theme` and `clear`. Use ↑ and ↓ for history, Tab to complete a command and Ctrl+C to leave a game.
+
+## In a real terminal
+
+You need Python 3.10 or newer.
+
+```sh
+git clone https://github.com/Edx-X11/edx-s-number-game
+cd edx-s-number-game
+python3 main.py           # the arcade
+python3 main.py guess     # straight into the original game
+python3 main.py fetch
+```
+
+Or install it as a command:
+
+```sh
+pip install git+https://github.com/Edx-X11/edx-s-number-game
+edx-arcade
+```
+
+`--plain` turns colours off, and `--version` prints the version. Scores are kept in `~/.edx-arcade.json`.
+
+## One set of rules
+
+The rules live in `edx_arcade/rules.py`, and the website has its own copy in `site/static/arcade.js`. Both are tested against the same files in `spec/`: every codebreaker score in `code-vectors.tsv` and every higher-or-lower call in `hilo-vectors.tsv`.
+
+```sh
+python3 -m unittest discover -s tests   # the Python package
+node --test test/*.test.js              # the website's rules
+```
+
+## Layout
+
+| Path | What's there |
+| --- | --- |
+| `edx_arcade/` | The Python package: rules, the fetch card and the arcade itself. |
+| `main.py` | Runs the arcade from a clone, as before. |
+| `site/` | The website, arcade.etworks.xyz. |
+| `spec/` | The shared test files. |
+| `tests/`, `test/` | Python tests and the website's tests. |
+| `wiki/` | The wiki's pages, published to the GitHub wiki on every change. |
+
+## More by E_DX
+
+[Daily Baa](https://guess.etworks.xyz/), [RBI Seedgen](https://seeds.etworks.xyz/), [EDX Days](https://days.etworks.xyz/), [Gromfetch](https://gromfetch.etworks.xyz/), and everything else on [etworks.xyz](https://etworks.xyz/). Made by [Maddie/Matta (E_DX)](https://maddie.etworks.xyz/).
+
+MIT licensed: see [LICENSE](LICENSE).

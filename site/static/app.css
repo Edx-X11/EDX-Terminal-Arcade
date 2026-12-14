@@ -1,0 +1,27 @@
+/* EDX Terminal Arcade: the terminal window. A Konsole-style window in E_DX Rose; in Rose Dawn the window stays dark,
+   like a real terminal on a light desktop. */
+.term-wrap { max-width: 1000px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) var(--gutter) 0; }
+.term { --t-bg: #0f080c; --t-bar: #1d0f16; --t-line: #331a26; --t-ink: #f1dfe3; --t-dim: #9e8c99; --t-rose: #e7a3ad; --t-blush: #f3c1c9;
+  --t-green: #8fd6a5; --t-red: #ec7a98; --t-gold: #f0a359; --t-lilac: #b9a0f0;
+  background: var(--t-bg); color: var(--t-ink); border: 1px solid var(--t-line); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7); font: 0.98rem/1.5 var(--mono); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--t-bar); border-bottom: 1px solid var(--t-line); color: var(--t-dim); font-size: 0.85rem; }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--t-red); display: inline-block; }
+.term-bar i:nth-child(2) { background: var(--t-gold); } .term-bar i:nth-child(3) { background: var(--t-green); }
+.term-bar span { margin-left: auto; margin-right: auto; padding-right: 40px; }
+.term-body { height: min(62vh, 560px); overflow-y: auto; padding: 14px 16px 18px; cursor: text; }
+.out div { white-space: pre-wrap; word-break: break-word; min-height: 1.5em; }
+.out .cmdline { color: var(--t-ink); }
+.out .p, .prompt { color: var(--t-green); }
+.t-rose { color: var(--t-rose); } .t-blush { color: var(--t-blush); } .t-dim { color: var(--t-dim); } .t-good { color: var(--t-green); }
+.t-bad { color: var(--t-red); } .t-gold { color: var(--t-gold); } .t-lilac { color: var(--t-lilac); } .t-bold { font-weight: 700; }
+.out a { color: var(--t-rose); }
+.swatch { display: inline-block; width: 1.6em; height: 1em; vertical-align: -0.1em; }
+.line { display: flex; gap: 0.6em; align-items: baseline; }
+.line input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--t-ink); font: inherit; padding: 0; min-height: 0; caret-color: var(--t-rose); }
+.line input:focus { outline: none; }
+.term:focus-within { border-color: color-mix(in srgb, var(--t-rose) 55%, var(--t-line)); }
+.tips { color: var(--fog); font-size: 0.92rem; margin: 12px 2px 0; }
+kbd { font: 0.85em var(--mono); border: 1px solid var(--night4); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--night1); color: var(--ink); }
+.cards h3 code { background: none; padding: 0; color: var(--rose); font-size: 1.05em; }
+@media (max-width: 640px) { .term { font-size: 0.86rem; } .term-body { height: 64vh; } .term-bar span { padding-right: 0; } }
