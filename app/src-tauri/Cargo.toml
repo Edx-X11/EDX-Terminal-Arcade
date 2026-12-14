@@ -1,6 +1,6 @@
 [package]
 name = "edx-arcade"
-version = "2.0.0"
+version = "0.0.0"
 description = "Retro number games in a terminal: guess the number, higher or lower, and codebreaker."
 authors = ["Maddie/Matta (E_DX)"]
 license = "MIT"

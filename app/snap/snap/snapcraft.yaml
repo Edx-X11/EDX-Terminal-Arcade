@@ -2,7 +2,7 @@
 name: edx-arcade
 base: core22
 version: '0.0.0'
-summary: Retro number games in a terminal: guess the number, higher or lower, and codeb
+summary: "Retro number games in a terminal: guess the number, higher or lower, and codeb"
 description: |
   Retro number games in a terminal: guess the number, higher or lower, and codebreaker.
   Made by Maddie/Matta (E_DX). https://etworks.xyz/
