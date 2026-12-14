@@ -1,0 +1,30 @@
+# Snap: wraps the app built for the .deb (the workflow copies it next to this folder as edx-arcade.deb).
+name: edx-arcade
+base: core22
+version: '0.0.0'
+summary: Retro number games in a terminal: guess the number, higher or lower, and codeb
+description: |
+  Retro number games in a terminal: guess the number, higher or lower, and codebreaker.
+  Made by Maddie/Matta (E_DX). https://etworks.xyz/
+grade: stable
+confinement: strict
+license: MIT
+
+apps:
+  edx-arcade:
+    command: usr/bin/edx-arcade
+    extensions: [gnome]
+    desktop: usr/share/applications/xyz.etworks.arcade.desktop
+    plugs: [network]
+
+parts:
+  edx-arcade:
+    plugin: dump
+    source: edx-arcade.deb
+    source-type: deb
+    stage-packages:
+      - libwebkit2gtk-4.1-0
+    override-build: |
+      craftctl default
+      mkdir -p $CRAFT_PART_INSTALL/usr/share/applications
+      sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/edx-arcade.png|' $CRAFT_PROJECT_DIR/xyz.etworks.arcade.desktop > $CRAFT_PART_INSTALL/usr/share/applications/xyz.etworks.arcade.desktop

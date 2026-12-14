@@ -1,0 +1,31 @@
+# Flatpak: wraps the app built for the .deb (the workflow copies it here as edx-arcade.deb).
+app-id: xyz.etworks.arcade
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: edx-arcade
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: edx-arcade
+    buildsystem: simple
+    sources:
+      - type: file
+        path: edx-arcade.deb
+      - type: file
+        path: xyz.etworks.arcade.desktop
+      - type: file
+        path: xyz.etworks.arcade.metainfo.xml
+      - type: file
+        path: icon-512.png
+    build-commands:
+      - ar -x edx-arcade.deb
+      - tar -xf data.tar.*
+      - install -Dm755 usr/bin/edx-arcade /app/bin/edx-arcade
+      - install -Dm644 xyz.etworks.arcade.desktop /app/share/applications/xyz.etworks.arcade.desktop
+      - install -Dm644 xyz.etworks.arcade.metainfo.xml /app/share/metainfo/xyz.etworks.arcade.metainfo.xml
+      - install -Dm644 icon-512.png /app/share/icons/hicolor/512x512/apps/xyz.etworks.arcade.png
