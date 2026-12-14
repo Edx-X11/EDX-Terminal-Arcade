@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "url": "https://arcade.etworks.xyz/vpm/com.edx-x11.arcade-1.0.0.zip",
   "unity": "2022.3",
-  "description": "An arcade cabinet for VRChat worlds with a scanline terminal screen and a keypad: the original EDX number game, higher or lower with a die, and a Bulls and Cows codebreaker. The room plays one shared, synced game; each player's bests are kept with VRChat persistence. After adding it, use EDX Assets > Arcade > Create Arcade Cabinet.",
+  "description": "Arcade machines for VRChat worlds. The Game Cabinet has a pixel screen and cartridges: Tetris, Pong, Minesweeper and Mahjong solitaire, a synced top 5 per game, saved bests, and EDX Cartridge Maker to make your own. The terminal cabinet plays the original EDX number game, higher or lower and a codebreaker for the whole room. Use EDX Assets > Arcade.",
   "author": { "name": "Maddie/Matta (E_DX)", "url": "https://maddie.etworks.xyz/" },
   "license": "MIT",
   "licensesUrl": "https://github.com/Edx-X11/edx-s-number-game/blob/main/LICENSE",

@@ -14,5 +14,10 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="../unity/Assets/EDX Assets/Arcade/ArcadeRules.cs" />
+    <Compile Include="../unity/Assets/EDX Assets/Arcade/Pixel/PixelFont.cs" />
+    <Compile Include="../unity/Assets/EDX Assets/Arcade/Pixel/TetrisRules.cs" />
+    <Compile Include="../unity/Assets/EDX Assets/Arcade/Pixel/MinesRules.cs" />
+    <Compile Include="../unity/Assets/EDX Assets/Arcade/Pixel/PongRules.cs" />
+    <Compile Include="../unity/Assets/EDX Assets/Arcade/Pixel/MahjongRules.cs" />
   </ItemGroup>
 </Project>

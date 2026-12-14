@@ -55,6 +55,7 @@ jobs:
       - name: Generated files are up to date
         run: |
           python3 vrchat/make_metas.py
+          python3 vrchat/tests/make_vectors.py
           git status --porcelain
           test -z "$(git status --porcelain)"
       - name: Udon check
