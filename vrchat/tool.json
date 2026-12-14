@@ -1,0 +1,9 @@
+{
+  "pages": "https://arcade.etworks.xyz",
+  "listingName": "E_DX: Terminal Arcade for VRChat",
+  "listingId": "xyz.etworks.arcade.vpm",
+  "alsoList": ["https://seeds.etworks.xyz/vpm.json"],
+  "packages": [
+    { "name": "com.edx-x11.arcade", "folder": "Arcade", "unitypackage": "EDX-Arcade-Cabinet.unitypackage" }
+  ]
+}

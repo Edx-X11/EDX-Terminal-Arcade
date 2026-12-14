@@ -1,0 +1,15 @@
+{
+  "name": "com.edx-x11.arcade",
+  "displayName": "EDX Terminal Arcade for VRChat",
+  "version": "1.0.0",
+  "url": "https://arcade.etworks.xyz/vpm/com.edx-x11.arcade-1.0.0.zip",
+  "unity": "2022.3",
+  "description": "Arcade machines for VRChat worlds. The Game Cabinet has a pixel screen and cartridges: Tetris, Pong, Minesweeper and Mahjong solitaire, a synced top 5 per game, saved bests, and EDX Cartridge Maker to make your own. The terminal cabinet plays the original EDX number game, higher or lower and a codebreaker for the whole room. Use EDX Assets > Arcade.",
+  "author": { "name": "Maddie/Matta (E_DX)", "url": "https://maddie.etworks.xyz/" },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/Edx-X11/edx-s-number-game/blob/main/LICENSE",
+  "documentationUrl": "https://github.com/Edx-X11/edx-s-number-game/wiki/VRChat",
+  "changelogUrl": "https://github.com/Edx-X11/edx-s-number-game/blob/main/vrchat/vpm/com.edx-x11.arcade/CHANGELOG.md",
+  "keywords": ["vrchat", "udon", "udonsharp", "arcade", "game", "terminal", "world"],
+  "vpmDependencies": { "com.vrchat.worlds": ">=3.10.4", "com.edx-x11.udoncore": ">=1.0.0" }
+}

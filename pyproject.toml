@@ -1,22 +1,23 @@
-[tool.poetry]
-name = "python-template"
-version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
-
-[tool.poetry.dependencies]
-python = ">=3.10.0,<3.12"
-
-[tool.pyright]
-# https://github.com/microsoft/pyright/blob/main/docs/configuration.md
-useLibraryCodeForTypes = true
-exclude = [".cache"]
-
-[tool.ruff]
-# https://beta.ruff.rs/docs/configuration/
-select = ['E', 'W', 'F', 'I', 'B', 'C4', 'ARG', 'SIM']
-ignore = ['W291', 'W292', 'W293']
-
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edx-arcade"
+version = "2.0.0"
+description = "Small number games you play by typing: the original EDX number game, higher or lower, and a codebreaker."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Maddie/Matta (E_DX)" }]
+requires-python = ">=3.10"
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent", "Topic :: Games/Entertainment :: Puzzle Games"]
+
+[project.urls]
+Homepage = "https://arcade.etworks.xyz/"
+Source = "https://github.com/Edx-X11/edx-s-number-game"
+
+[project.scripts]
+edx-arcade = "edx_arcade.cli:main"
+
+[tool.setuptools]
+packages = ["edx_arcade"]
