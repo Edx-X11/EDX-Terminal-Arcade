@@ -69,7 +69,7 @@ node --test test/*.test.js              # the website's rules
 
 ## In VRChat
 
-**EDX Terminal Arcade for VRChat** (VCC listing `https://arcade.etworks.xyz/vpm.json`, built from [`vrchat/`](vrchat)): an Arcade Cabinet with a scanline screen and a keypad for guess, higher or lower and codebreaker. The room plays one shared game, and each player's bests are kept by VRChat persistence. Every push checks the rules against the same `spec/` files. See [the wiki](https://github.com/Edx-X11/edx-s-number-game/wiki/VRChat).
+**EDX Terminal Arcade for VRChat** (VCC listing `https://arcade.etworks.xyz/vpm.json`, built from [`vrchat/`](vrchat)): a **Game Cabinet** with Tetris, Pong, Minesweeper and Mahjong solitaire on a pixel screen, synced top-5 tables and saved bests, plus **EDX Cartridge Maker** for making your own games; and the terminal **Arcade Cabinet** for guess, higher or lower and codebreaker. The rules are checked by about 10,000 tests on every push. Every push checks the rules against the same `spec/` files. See [the wiki](https://github.com/Edx-X11/edx-s-number-game/wiki/VRChat).
 
 ## More by E_DX
 
