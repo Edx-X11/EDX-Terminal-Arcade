@@ -25,3 +25,6 @@
 kbd { font: 0.85em var(--mono); border: 1px solid var(--night4); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--night1); color: var(--ink); }
 .cards h3 code { background: none; padding: 0; color: var(--rose); font-size: 1.05em; }
 @media (max-width: 640px) { .term { font-size: 0.86rem; } .term-body { height: 64vh; } .term-bar span { padding-right: 0; } }
+
+/* the In VRChat section */
+.vr-install { margin-top: 18px; }
