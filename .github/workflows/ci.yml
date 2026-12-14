@@ -42,3 +42,24 @@ jobs:
         run: |
           mkdir -p _site && cp -r site/. _site/ && touch _site/.nojekyll
           tools/check-site.sh _site
+
+  vrchat:
+    # The VRChat package (EDX Terminal Arcade for VRChat): its C# rules compiled and tested with .NET against the
+    # spec/ files, a check for C# that UdonSharp can't compile, and the package built.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Generated files are up to date
+        run: |
+          python3 vrchat/make_metas.py
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+      - name: Udon check
+        run: python3 vrchat/udon_lint.py
+      - name: Build the VCC package and .unitypackage
+        run: python3 vrchat/build.py all
+      - name: Test the C# rules
+        run: dotnet run --project vrchat/tests -c Release -- .
