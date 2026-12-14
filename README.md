@@ -76,3 +76,8 @@ node --test test/*.test.js              # the website's rules
 [Daily Baa](https://guess.etworks.xyz/), [RBI Seedgen](https://seeds.etworks.xyz/), [EDX Days](https://days.etworks.xyz/), [Gromfetch](https://gromfetch.etworks.xyz/), and everything else on [etworks.xyz](https://etworks.xyz/). Made by [Maddie/Matta (E_DX)](https://maddie.etworks.xyz/).
 
 MIT licensed: see [LICENSE](LICENSE).
+
+## Releases
+
+Releases happen on their own when a new version reaches `main`. Bumping the version in `pyproject.toml` (with its `CHANGELOG.md` entry) publishes the wheel and source package. Bumping a VRChat package's version publishes its VCC zip and .unitypackage. Both appear on the [Releases page](https://github.com/Edx-X11/edx-s-number-game/releases).
+
