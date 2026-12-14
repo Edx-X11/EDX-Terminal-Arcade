@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>xyz.etworks.arcade</id>
+  <name>EDX Terminal Arcade</name>
+  <summary>Retro number games in a terminal: guess the number, higher or lower, and codebreaker.</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="xyz.etworks"><name>Maddie/Matta (E_DX)</name></developer>
+  <url type="homepage">https://etworks.xyz/</url>
+  <launchable type="desktop-id">xyz.etworks.arcade.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <description><p>Retro number games in a terminal: guess the number, higher or lower, and codebreaker.</p></description>
+</component>

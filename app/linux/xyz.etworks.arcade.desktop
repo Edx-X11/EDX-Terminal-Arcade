@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=EDX Terminal Arcade
+Comment=Retro number games in a terminal: guess the number, higher or lower, and codebreaker.
+Exec=edx-arcade
+Icon=xyz.etworks.arcade
+Categories=Game;LogicGame;
+Terminal=false

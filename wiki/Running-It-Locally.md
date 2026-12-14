@@ -3,7 +3,7 @@
 You need Python 3.10 or newer. Nothing else is installed.
 
 ```sh
-git clone https://github.com/Edx-X11/edx-s-number-game
+git clone https://github.com/Edx-X11/EDX-Terminal-Arcade
 cd edx-s-number-game
 python3 main.py
 ```
@@ -13,7 +13,7 @@ At the `arcade$` prompt type `help`, `guess`, `hilo`, `code`, `fetch`, `scores`,
 ## Installing the command
 
 ```sh
-pip install git+https://github.com/Edx-X11/edx-s-number-game
+pip install git+https://github.com/Edx-X11/EDX-Terminal-Arcade
 edx-arcade
 ```
 
