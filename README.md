@@ -6,13 +6,17 @@
 Play it <a href="https://arcade.etworks.xyz/">in your browser</a>, or run it in a real terminal with Python. No dependencies. Themed with <a href="https://github.com/Edx-X11/E_DX-Rose">E_DX Rose</a>.</p>
 
 <p align="center">
-<a href="https://github.com/Edx-X11/edx-s-number-game/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Edx-X11/edx-s-number-game/ci.yml?branch=main&style=for-the-badge&labelColor=160c12&color=8fd6a5&label=build"></a>
+<a href="https://github.com/Edx-X11/EDX-Terminal-Arcade/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/Edx-X11/EDX-Terminal-Arcade/ci.yml?branch=main&style=for-the-badge&labelColor=160c12&color=8fd6a5&label=build"></a>
 <a href="https://arcade.etworks.xyz/"><img alt="Website" src="https://img.shields.io/badge/play-arcade.etworks.xyz-e7a3ad?style=for-the-badge&labelColor=160c12"></a>
-<a href="https://github.com/Edx-X11/edx-s-number-game/wiki"><img alt="Wiki" src="https://img.shields.io/badge/wiki-read%20me-f3c1c9?style=for-the-badge&labelColor=160c12"></a>
+<a href="https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki"><img alt="Wiki" src="https://img.shields.io/badge/wiki-read%20me-f3c1c9?style=for-the-badge&labelColor=160c12"></a>
 <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-b9a0f0?style=for-the-badge&labelColor=160c12"></a>
 </p>
 
 ![EDX Terminal Arcade in the browser: the fetch card and a game of codebreaker](docs/screenshot.png)
+
+## Download
+
+**[Get the latest release](https://github.com/Edx-X11/EDX-Terminal-Arcade/releases/latest)**: apps for Windows, macOS and Linux (AppImage, .deb, .rpm, Flatpak, Snap), plus terminal editions that run as far back as Windows 7. See the wiki's [Apps](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki/Apps) page for which file to pick.
 
 ## The games
 
@@ -31,7 +35,7 @@ The browser version also has `seed` (today's Minecraft seed from [RBI Seedgen](h
 You need Python 3.10 or newer.
 
 ```sh
-git clone https://github.com/Edx-X11/edx-s-number-game
+git clone https://github.com/Edx-X11/EDX-Terminal-Arcade
 cd edx-s-number-game
 python3 main.py           # the arcade
 python3 main.py guess     # straight into the original game
@@ -41,7 +45,7 @@ python3 main.py fetch
 Or install it as a command:
 
 ```sh
-pip install git+https://github.com/Edx-X11/edx-s-number-game
+pip install git+https://github.com/Edx-X11/EDX-Terminal-Arcade
 edx-arcade
 ```
 
@@ -69,7 +73,7 @@ node --test test/*.test.js              # the website's rules
 
 ## In VRChat
 
-**EDX Terminal Arcade for VRChat** (VCC listing `https://arcade.etworks.xyz/vpm.json`, built from [`vrchat/`](vrchat)): a **Game Cabinet** with Tetris, Pong, Minesweeper and Mahjong solitaire on a pixel screen, synced top-5 tables and saved bests, plus **EDX Cartridge Maker** for making your own games; and the terminal **Arcade Cabinet** for guess, higher or lower and codebreaker. The rules are checked by about 10,000 tests on every push. Every push checks the rules against the same `spec/` files. See [the wiki](https://github.com/Edx-X11/edx-s-number-game/wiki/VRChat).
+**EDX Terminal Arcade for VRChat** (VCC listing `https://arcade.etworks.xyz/vpm.json`, built from [`vrchat/`](vrchat)): a **Game Cabinet** with Tetris, Pong, Minesweeper and Mahjong solitaire on a pixel screen, synced top-5 tables and saved bests, plus **EDX Cartridge Maker** for making your own games; and the terminal **Arcade Cabinet** for guess, higher or lower and codebreaker. The rules are checked by about 10,000 tests on every push. Every push checks the rules against the same `spec/` files. See [the wiki](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki/VRChat).
 
 ## More by E_DX
 
@@ -79,5 +83,5 @@ MIT licensed: see [LICENSE](LICENSE).
 
 ## Releases
 
-Releases happen on their own when a new version reaches `main`. Bumping the version in `pyproject.toml` (with its `CHANGELOG.md` entry) publishes the wheel and source package. Bumping a VRChat package's version publishes its VCC zip and .unitypackage. Both appear on the [Releases page](https://github.com/Edx-X11/edx-s-number-game/releases).
+Releases happen on their own when a new version reaches `main`. Bumping the version in `pyproject.toml` (with its `CHANGELOG.md` entry) publishes the wheel and source package. Bumping a VRChat package's version publishes its VCC zip and .unitypackage. Both appear on the [Releases page](https://github.com/Edx-X11/EDX-Terminal-Arcade/releases).
 

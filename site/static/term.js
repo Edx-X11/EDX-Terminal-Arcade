@@ -183,7 +183,7 @@
     },
     clear: function () { out.textContent = ''; },
     about: function () {
-      print([['Small number games you play by typing, made by '], link('Maddie/Matta (E_DX)', 'https://maddie.etworks.xyz/'), ['. The same games run in a real terminal: '], link('github.com/Edx-X11/edx-s-number-game', 'https://github.com/Edx-X11/edx-s-number-game')]);
+      print([['Small number games you play by typing, made by '], link('Maddie/Matta (E_DX)', 'https://maddie.etworks.xyz/'), ['. The same games run in a real terminal: '], link('github.com/Edx-X11/EDX-Terminal-Arcade', 'https://github.com/Edx-X11/EDX-Terminal-Arcade')]);
     },
     whoami: function () { print('guest'); },
     date: function () { print(new Date().toString()); },
