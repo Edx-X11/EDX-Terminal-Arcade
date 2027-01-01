@@ -7,7 +7,7 @@
 <meta name="description" content="A terminal in your browser with small number games: the original EDX number game, higher or lower with a die, and a Bulls and Cows codebreaker. Plus a gromfetch-style fetch. Also a real terminal app in Python.">
 <meta name="theme-color" content="#0f080c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#efe2e5" media="(prefers-color-scheme: light)">
-<script>try{var t=localStorage.getItem('edx-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('edx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://arcade.etworks.xyz/">
 <meta property="og:title" content="EDX Terminal Arcade">
 <meta property="og:description" content="Number games in a terminal, right in your browser. Type help.">
@@ -17,6 +17,13 @@
 <meta property="og:image" content="https://arcade.etworks.xyz/static/img/icon-256.png">
 <meta name="twitter:card" content="summary">
 <meta name="author" content="Maddie/Matta (E_DX)">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EDX Terminal Arcade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="EDX Terminal Arcade">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="static/img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="static/img/arcade.svg">
 <link rel="preload" href="static/fonts/AnonymousPro.woff" as="font" type="font/woff" crossorigin>
@@ -24,6 +31,8 @@
 <link rel="stylesheet" href="static/base.css">
 <link rel="stylesheet" href="static/app.css">
 <link rel="stylesheet" href="static/edx-load.css">
+<link rel="stylesheet" href="static/compat.css">
+<script src="static/old.js"></script>
 <script src="static/edx-load.js"></script>
 <script type="application/ld+json">
 {
@@ -34,7 +43,7 @@
  "description": "Small number games played by typing in a terminal: the original EDX number game, higher or lower with a die, and a Bulls and Cows codebreaker, with a gromfetch-style fetch command. In the browser and as a Python terminal app.",
  "url": "https://arcade.etworks.xyz/",
  "genre": ["Puzzle", "Arcade"],
- "gamePlatform": ["Web browser", "Terminal (Python 3.10+)"],
+ "gamePlatform": ["Web browser", "Terminal (Python 3.8+)"],
  "applicationCategory": "GameApplication",
  "isAccessibleForFree": true,
  "license": "https://opensource.org/licenses/MIT",
@@ -57,6 +66,7 @@
   <div class="top-right">
   <nav aria-label="Site">
     <a href="#games">Games</a>
+    <a class="wide" href="#app">Get the app</a>
     <a class="wide" href="#real">Real terminal</a>
     <a class="wide" href="https://github.com/Edx-X11/EDX-Terminal-Arcade">GitHub</a>
     <a class="wide" href="#vrchat">VRChat</a>
@@ -95,9 +105,9 @@
 <section class="block split" id="real" aria-labelledby="real-title">
   <div>
     <h2 id="real-title">In a real terminal</h2>
-    <p>The same games, the same rules, in your own terminal with colours. Python 3.10 or newer, nothing else to install.</p>
+    <p>The same games, the same rules, in your own terminal with colours. Python 3.8 or newer, nothing else to install.</p>
     <pre class="code">git clone https://github.com/Edx-X11/EDX-Terminal-Arcade
-cd edx-s-number-game
+cd EDX-Terminal-Arcade
 <span class="c">$</span> python3 main.py          <span class="c"># the arcade</span>
 <span class="c">$</span> python3 main.py guess    <span class="c"># straight into the original</span>
 <span class="c">$</span> python3 main.py fetch</pre>
@@ -109,6 +119,18 @@ cd edx-s-number-game
     <p class="note">Like this? There's a daily puzzle too: <a href="https://guess.etworks.xyz/">Daily Baa</a>.</p>
   </div>
 </section>
+<section class="block" id="app" aria-labelledby="app-title">
+  <h2 id="app-title">Get the app</h2>
+  <p class="intro">EDX Terminal Arcade installs as an app straight from this page: its own icon and window, and it opens with no connection. Nothing to download, and it updates itself.</p>
+  <div class="row">
+    <button class="btn btn-primary" type="button" id="install-btn" hidden>Install EDX Terminal Arcade</button>
+    <a class="btn btn-quiet" href="https://github.com/Edx-X11/EDX-Terminal-Arcade/releases/latest">Downloads for every system</a>
+    <a class="btn btn-quiet" href="https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki/Apps">Which one do I pick?</a>
+  </div>
+  <p class="note" id="install-how">Use your browser's <b>Install</b> or <b>Add to Home Screen</b> option.</p>
+  <p class="note">Prefer a download? There are apps for Windows, macOS, Linux, FreeBSD and Android, and a terminal edition that runs on anything with Python, older computers included.</p>
+</section>
+
 <section class="block" id="vrchat" aria-labelledby="vrchat-title">
   <h2 id="vrchat-title">In VRChat</h2>
   <p>Arcade machines for VRChat worlds: classic games on a pixel screen, and the same terminal games as this page.</p>
@@ -147,5 +169,6 @@ cd edx-s-number-game
 <script src="static/arcade.js" defer></script>
 <script src="static/term.js" defer></script>
 <script src="static/theme.js" defer></script>
+<script src="static/install.js" defer></script>
 </body>
 </html>

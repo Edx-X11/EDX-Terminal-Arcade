@@ -16,7 +16,9 @@ Play it <a href="https://arcade.etworks.xyz/">in your browser</a>, or run it in 
 
 ## Download
 
-**[Get the latest release](https://github.com/Edx-X11/EDX-Terminal-Arcade/releases/latest)**: apps for Windows, macOS and Linux (AppImage, .deb, .rpm, Flatpak, Snap), plus terminal editions that run as far back as Windows 7. See the wiki's [Apps](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki/Apps) page for which file to pick.
+**Install it from the website**: open [arcade.etworks.xyz](https://arcade.etworks.xyz/) and use your browser's Install option (on iPhone and iPad: Share, then Add to Home Screen). It gets its own icon and window and opens offline.
+
+**[Or get the latest release](https://github.com/Edx-X11/EDX-Terminal-Arcade/releases/latest)**: apps for Windows, macOS, Linux (AppImage, .deb, .rpm, Flatpak, Snap; x86-64 and ARM), FreeBSD and Android, plus terminal editions that run as far back as Windows 7 and a one-file `.pyz` for anything with Python 3.8. See the wiki's [Apps](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki/Apps) page for which to pick.
 
 ## The games
 
@@ -32,11 +34,11 @@ The browser version also has `seed` (today's Minecraft seed from [RBI Seedgen](h
 
 ## In a real terminal
 
-You need Python 3.10 or newer.
+You need Python 3.8 or newer.
 
 ```sh
 git clone https://github.com/Edx-X11/EDX-Terminal-Arcade
-cd edx-s-number-game
+cd EDX-Terminal-Arcade
 python3 main.py           # the arcade
 python3 main.py guess     # straight into the original game
 python3 main.py fetch

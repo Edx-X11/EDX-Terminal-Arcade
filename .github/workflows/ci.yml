@@ -14,10 +14,10 @@ env:
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
-        python: ['3.10', '3.13']
+        python: ['3.8', '3.13']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -32,6 +32,10 @@ jobs:
           printf 'fetch\nscores\nexit\n' | edx-arcade --plain > run.txt
           cat run.txt
           grep -q "E_DX" run.txt && grep -q "Bye" run.txt
+      - name: The one-file edition (.pyz)
+        run: |
+          python app/make-pyz.py EDX-Terminal-Arcade.pyz
+          printf 'fetch\nscores\nexit\n' | python EDX-Terminal-Arcade.pyz --plain | grep -q Bye
 
   site:
     runs-on: ubuntu-latest
