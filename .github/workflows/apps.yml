@@ -12,7 +12,8 @@ name: Apps
 #   Terminal        a one-file terminal edition for Windows, Linux and macOS, and a .pyz that runs anywhere
 #                   Python 3.8 or newer does (FreeBSD and the other BSDs, older Macs, anything else)
 #   Android         an .apk to install directly
-#   iPhone, iPad    no file: the website installs as an app (Share, Add to Home Screen) and plays offline
+#   iPhone, iPad    an unsigned .ipa for sideloading apps (AltStore, Sideloadly); or no file at all: the website
+#                   installs as an app (Share, Add to Home Screen) and works offline
 on:
   push:
     branches: [main]
@@ -344,8 +345,27 @@ jobs:
           name: mobile-android
           path: out/
 
+  ios:
+    # iPhone and iPad: built without signing (Apple only signs for its own store), so it is installed with a
+    # sideloading app such as AltStore or Sideloadly. Then started on a simulated iPhone and used there.
+    needs: prepare
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the IPA
+        run: app/ios/build.sh "${{ needs.prepare.outputs.version }}" "$PWD/out/EDX-Terminal-Arcade-${{ needs.prepare.outputs.version }}-ios-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-ios
+          path: out/
+      - name: Use it on an iPhone (the simulator)
+        run: |
+          app/ios/build.sh "${{ needs.prepare.outputs.version }}" "$PWD/sim/EDXArcade.app" sim
+          bash app/ios/try.sh "$PWD/sim/EDXArcade.app"
+
   publish:
-    needs: [prepare, desktop, freebsd, anywhere, flatpak, snap, terminal, android]
+    needs: [prepare, desktop, freebsd, anywhere, flatpak, snap, terminal, android, ios]
     if: always() && needs.prepare.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:

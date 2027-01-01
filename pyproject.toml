@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edx-arcade"
-version = "2.1.0"
+version = "2.1.1"
 description = "Small number games you play by typing: the original EDX number game, higher or lower, and a codebreaker."
 readme = "README.md"
 license = { text = "MIT" }

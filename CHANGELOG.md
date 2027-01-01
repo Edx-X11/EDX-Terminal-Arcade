@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 (2027-01-02)
+
+- **iPhone and iPad app**: an unsigned `.ipa` on each release, for sideloading apps such as AltStore or Sideloadly. It carries the whole site, so it works with no connection. Installing from the website (Share, Add to Home Screen) still needs nothing.
+- The website is now tested in a real browser on every change: using it, installing it, no connection, three phone sizes, and with newer browser features removed.
+- **Fixed:** the games crashed in browsers without `crypto.getRandomValues`; they now fall back to `Math.random` there.
+- *Get the app* is also in the footer, so phones can reach it.
+
 ## 2.1.0 (2027-01-01)
 
 EDX Terminal Arcade as an app, on more systems.
