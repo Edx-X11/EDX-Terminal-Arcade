@@ -4,8 +4,10 @@
   'use strict';
   var GUESS = { low: 1, high: 6, tries: 3 }, CODE = { length: 4, tries: 10 };
   function randomInt(lo, hi) {
-    var span = hi - lo + 1, limit = Math.floor(0x100000000 / span) * span, a = new Uint32Array(1);
-    do { crypto.getRandomValues(a); } while (a[0] >= limit);
+    var span = hi - lo + 1, c = typeof crypto !== 'undefined' ? crypto : (root.msCrypto || null);
+    if (!c || !c.getRandomValues || typeof Uint32Array === 'undefined') return lo + Math.floor(Math.random() * span);   // very old browsers
+    var limit = Math.floor(0x100000000 / span) * span, a = new Uint32Array(1);
+    do { c.getRandomValues(a); } while (a[0] >= limit);
     return lo + (a[0] % span);
   }
   function guessHint(secret, n) {
