@@ -1,6 +1,6 @@
 # Running it locally
 
-You need Python 3.10 or newer. Nothing else is installed.
+You need Python 3.8 or newer. Nothing else is installed.
 
 ```sh
 git clone https://github.com/Edx-X11/EDX-Terminal-Arcade

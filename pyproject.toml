@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edx-arcade"
-version = "2.0.0"
+version = "2.1.0"
 description = "Small number games you play by typing: the original EDX number game, higher or lower, and a codebreaker."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Maddie/Matta (E_DX)" }]
-requires-python = ">=3.10"
+requires-python = ">=3.8"
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent", "Topic :: Games/Entertainment :: Puzzle Games"]
 
 [project.urls]

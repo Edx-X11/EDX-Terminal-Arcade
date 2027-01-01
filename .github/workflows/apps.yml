@@ -1,19 +1,24 @@
 name: Apps
 
-# Builds EDX Terminal Arcade as an app for every desktop, and attaches them to the release for the version in
+# Builds EDX Terminal Arcade as an app for every desktop and Android, and attaches them to the release for the version in
 # pyproject.toml (made by the Release workflow). Runs when that version changes on main, or by hand for any version.
 # Pull requests that touch the app build everything too, as a check, without publishing.
 #   Windows 10/11   installer (.exe), .msi, and a portable .zip
 #   Windows 7/8     the terminal edition (Python 3.8 build, 32 and 64 bit)
-#   macOS           one .dmg for Intel and Apple Silicon (macOS 10.15 or newer)
-#   Linux           .AppImage, .deb, .rpm, .flatpak, .snap and a plain .tar.gz for any distro
-#   Terminal        a one-file terminal edition for Windows, Linux and macOS
+#   macOS           one .dmg for Intel and Apple Silicon (macOS 10.13 or newer)
+#   Linux           .AppImage, .deb, .rpm and a plain .tar.gz, for x86-64 and for ARM (Raspberry Pi and the like);
+#                   .flatpak and .snap for x86-64
+#   FreeBSD         a .pkg and a plain .tar.gz, built and started inside a FreeBSD machine
+#   Terminal        a one-file terminal edition for Windows, Linux and macOS, and a .pyz that runs anywhere
+#                   Python 3.8 or newer does (FreeBSD and the other BSDs, older Macs, anything else)
+#   Android         an .apk to install directly
+#   iPhone, iPad    no file: the website installs as an app (Share, Add to Home Screen) and plays offline
 on:
   push:
     branches: [main]
     paths: ['pyproject.toml']
   pull_request:
-    paths: ['app/**', '.github/workflows/apps.yml']
+    paths: ['app/**', 'edx_arcade/**', '.github/workflows/apps.yml']
   workflow_dispatch:
     inputs:
       version:
@@ -64,6 +69,12 @@ jobs:
             name: windows
           - os: ubuntu-22.04
             name: linux
+            arch: x86_64
+            deb: amd64
+          - os: ubuntu-22.04-arm
+            name: linux-arm
+            arch: aarch64
+            deb: arm64
           - os: macos-15
             name: macos
             target: universal-apple-darwin
@@ -81,7 +92,7 @@ jobs:
         with:
           targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - name: Linux build tools
-        if: matrix.name == 'linux'
+        if: startsWith(matrix.name, 'linux')
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev libxdo-dev build-essential file rpm
@@ -108,13 +119,14 @@ jobs:
               mkdir -p "portable/$n"; cp "$b/release/$SLUG.exe" "portable/$n/$n.exe"; cp LICENSE "portable/$n/"
               printf '%s\r\n' "$PRODUCT $v, portable: run $n.exe from anywhere, nothing is installed." "Needs Microsoft Edge WebView2, built into Windows 10 and 11." > "portable/$n/README.txt"
               (cd portable && 7z a -tzip "../out/$n-$v-windows-x64-portable.zip" "$n" >/dev/null) ;;
-            linux)
-              cp $b/release/bundle/appimage/*.AppImage "out/$n-$v-linux-x86_64.AppImage"
-              cp $b/release/bundle/deb/*.deb "out/$n-$v-linux-amd64.deb"
-              cp $b/release/bundle/rpm/*.rpm "out/$n-$v-linux-x86_64.rpm"
+            linux|linux-arm)
+              a="${{ matrix.arch }}"; d="${{ matrix.deb }}"
+              cp $b/release/bundle/appimage/*.AppImage "out/$n-$v-linux-$a.AppImage"
+              cp $b/release/bundle/deb/*.deb "out/$n-$v-linux-$d.deb"
+              cp $b/release/bundle/rpm/*.rpm "out/$n-$v-linux-$a.rpm"
               mkdir -p "any/$n"; cp "$b/release/$SLUG" "any/$n/"; cp LICENSE app/icon.png "any/$n/"
               printf '%s\n' "$PRODUCT $v for any Linux: run ./$SLUG" "Needs WebKitGTK 4.1 (libwebkit2gtk-4.1), which most desktops already have." > "any/$n/README.txt"
-              tar -C any -czf "out/$n-$v-linux-x86_64.tar.gz" "$n" ;;
+              tar -C any -czf "out/$n-$v-linux-$a.tar.gz" "$n" ;;
             macos)
               cp $b/${{ matrix.target }}/release/bundle/dmg/*.dmg "out/$n-$v-macos-universal.dmg" ;;
           esac
@@ -122,6 +134,57 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.name }}
+          path: out/
+
+  freebsd:
+    # Built, started and packaged inside a real FreeBSD machine (a VM on the runner), using FreeBSD's own Rust
+    # and WebKitGTK packages.
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: app-source
+          path: app/
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          usesh: true
+          mem: 8192
+          prepare: |
+            pkg install -y rust pkgconf python3 webkit2-gtk_41 gtk3 libsoup3 openssl xdotool xorg-vfbserver
+          run: |
+            sh app/freebsd/build.sh "${{ needs.prepare.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-freebsd
+          path: out/
+
+  anywhere:
+    # The terminal edition as one .pyz file: runs wherever Python 3.8 or newer does. Tried here on the oldest and
+    # a current Python.
+    needs: prepare
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: |
+            3.8
+            3.13
+      - name: Build and try it
+        run: |
+          v="${{ needs.prepare.outputs.version }}"; n="$(echo "$PRODUCT" | tr ' ' '-')"
+          mkdir -p out
+          python3.13 app/make-pyz.py "out/$n-$v-terminal-any.pyz"
+          for py in python3.8 python3.13; do
+            printf 'fetch\nscores\nexit\n' | $py "out/$n-$v-terminal-any.pyz" --plain | grep -q Bye
+            chmod +x "out/$n-$v-terminal-any.pyz"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terminal-any
           path: out/
 
   flatpak:
@@ -234,8 +297,55 @@ jobs:
           name: terminal-${{ matrix.name }}
           path: out/
 
+  android:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: app-source
+          path: app/
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Android NDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "ndk;27.2.12479018" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - name: Build the APK
+        # The Android build calls back into the Tauri CLI through npm, so it needs a package.json with a "tauri" script
+        working-directory: app
+        run: |
+          printf '{"private":true,"scripts":{"tauri":"tauri"},"devDependencies":{"@tauri-apps/cli":"^2"}}\n' > package.json
+          npm install --no-audit --no-fund
+          npm run tauri android init -- --ci
+          npm run tauri icon -- icon.png
+          # Maven Central sometimes answers 'too many requests': try three times
+          for i in 1 2 3; do npm run tauri android build -- --apk --debug && exit 0; echo "Retrying in 60 s..."; sleep 60; done; exit 1
+      - name: Name it
+        run: |
+          mkdir -p out
+          cp "$(find app/src-tauri/gen/android -name '*universal*debug*.apk' | head -1)" "out/$(echo "$PRODUCT" | tr ' ' '-')-${{ needs.prepare.outputs.version }}-android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-android
+          path: out/
+
   publish:
-    needs: [prepare, desktop, flatpak, snap, terminal]
+    needs: [prepare, desktop, freebsd, anywhere, flatpak, snap, terminal, android]
     if: always() && needs.prepare.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:

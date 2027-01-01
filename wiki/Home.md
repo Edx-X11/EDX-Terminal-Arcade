@@ -1,6 +1,6 @@
 # EDX Terminal Arcade
 
-Small number games you play by typing. Play at **[arcade.etworks.xyz](https://arcade.etworks.xyz/)**, or in your own terminal with Python 3.10 or newer.
+Small number games you play by typing. Play at **[arcade.etworks.xyz](https://arcade.etworks.xyz/)**, or in your own terminal with Python 3.8 or newer.
 
 - [[The Games]]: guess, hilo and code, and how each one scores.
 - [[Browser Terminal]]: every command on the website and the keys it understands.
