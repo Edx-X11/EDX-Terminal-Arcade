@@ -4,6 +4,7 @@
 
 - **iPhone and iPad app**: an unsigned `.ipa` on each release, for sideloading apps such as AltStore or Sideloadly. It carries the whole site, so it works with no connection. Installing from the website (Share, Add to Home Screen) still needs nothing.
 - **Android**: the app is now a proper release build, signed with one kept key when the repository has an `ANDROID_KEY_PASSWORD` secret, so each release installs over the last and keeps what it saved. It is installed and used on an emulator before every release. (2.1.0 and earlier were signed with a different key each time: remove those once before installing this one.)
+- **Android, fixed:** the page was drawn underneath the clock and the icons at the top of the screen. It now starts below them, and stays clear of the keyboard.
 - The website is now tested in a real browser on every change: using it, installing it, no connection, three phone sizes, and with newer browser features removed.
 - **Fixed:** the games crashed in browsers without `crypto.getRandomValues`; they now fall back to `Math.random` there.
 - *Get the app* is also in the footer, so phones can reach it.

@@ -351,6 +351,8 @@ jobs:
           printf '{"private":true,"scripts":{"tauri":"tauri"},"devDependencies":{"@tauri-apps/cli":"^2"}}\n' > package.json
           npm install --no-audit --no-fund
           npm run tauri android init -- --ci
+          # our own screen, which keeps the page clear of the clock, the bottom buttons and the keyboard
+          made="$(find src-tauri/gen/android -name MainActivity.kt | head -1)"; cat "$made"; cp android/MainActivity.kt "$made"
           npm run tauri icon -- icon.png
           # Maven Central sometimes answers 'too many requests': try three times
           for i in 1 2 3; do npm run tauri android build -- --apk && exit 0; echo "Retrying in 60 s..."; sleep 60; done; exit 1

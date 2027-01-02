@@ -20,6 +20,12 @@ tap() {
   [ -n "$b" ] || { echo "nothing called '$1' to tap"; trouble; }
   IFS=',][' read -r x y _ X Y <<< "$b"; adb shell input tap $(( (x + X) / 2 )) $(( (y + Y) / 2 )); sleep 2
 }
+# how far down the screen (in pixels) the thing called $1 starts
+top_of() { words | grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]" | grep -oE '[0-9]+\]$' | tr -d ']' | head -1 || true; }
+clear_of_the_clock() {
+  local y; y=$(top_of "$1"); echo "'$1' starts $y pixels down"
+  [ -n "$y" ] && [ "$y" -ge 50 ] || { echo "the page is drawn under the clock at the top of the screen"; trouble; }
+}
 start() { adb shell am start -W -n "$id/.MainActivity"; sleep 6; }
 
 adb shell settings put global hide_error_dialogs 1
@@ -27,6 +33,7 @@ adb install -r "$apk"; adb logcat -c
 start
 
 sees 'Welcome to the EDX Terminal Arcade' || trouble
+clear_of_the_clock 'EDX Terminal Arcade home'
 shot opened
 tap 'guest@arcade:~\$'
 adb shell input text help; adb shell input keyevent 66; sleep 2
