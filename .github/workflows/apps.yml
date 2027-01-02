@@ -371,6 +371,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          command -v convert >/dev/null || sudo apt-get install -y -q imagemagick >/dev/null      # for the small pictures in the log
       - name: Use it on an Android phone (an emulator)
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -385,7 +386,8 @@ jobs:
     # iPhone and iPad: built without signing (Apple only signs for its own store), so it is installed with a
     # sideloading app such as AltStore or Sideloadly. Then started on a simulated iPhone and used there.
     needs: prepare
-    runs-on: macos-15
+    # macos-14 rather than macos-15: the newer Macs are often queued for a long time, and this needs nothing newer
+    runs-on: macos-14
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
