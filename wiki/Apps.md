@@ -37,7 +37,7 @@ Every release has a build for each system: download from the **[latest release](
 | Terminal | `-terminal-linux-x86_64`, `-terminal-macos-arm64`, `-terminal-macos-intel`, or `pip install` the wheel |
 | Terminal, any system with Python 3.8 or newer | `-terminal-any.pyz`: `python3 EDX-Terminal-Arcade-<version>-terminal-any.pyz` (FreeBSD, OpenBSD, NetBSD, older Macs, any processor) |
 | Android | `EDX-Terminal-Arcade-<version>-android.apk`: open it on your phone and allow installing from your browser |
-| iPhone and iPad | no download: install it from the website, as above |
+| iPhone and iPad | install it from the website, as above; or `EDX-Terminal-Arcade-<version>-ios-unsigned.ipa` with [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/) (iOS 15 or newer) |
 
 **First run**
 
@@ -48,6 +48,10 @@ Every release has a build for each system: download from the **[latest release](
 
 Every file's SHA-256 is listed in `SHA256SUMS-apps.txt` on the release.
 
+## For whoever makes the releases
+
+Android only accepts an update signed with the same key as the app it replaces. Add a repository secret called `ANDROID_KEY_PASSWORD` with at least 20 random characters (**Settings → Secrets and variables → Actions → New repository secret**). The next release then makes a key and keeps it in the repository as `app/android-key.enc`, encrypted with that password, and every release after it is signed with the same key. Without the secret each release has a throwaway key, and people have to remove the app (and what it saved) before installing a newer one.
+
 ## What has and hasn't been tried
 
 The builds are made and checked by the **Apps** workflow, not by hand on each kind of computer:
@@ -55,7 +59,9 @@ The builds are made and checked by the **Apps** workflow, not by hand on each ki
 - The FreeBSD app is built inside FreeBSD 15, started there on a screen nobody sees to check it stays open, and its package is installed there.
 - The `.pyz` is run on Python 3.8 and a current Python.
 - The website loads small stand-ins for newer browser features, and a stylesheet gives older browsers plainer colours and fixed sizes. That has been checked by test, not on real old phones or Macs, so if something looks wrong on yours, [open an issue](https://github.com/Edx-X11/EDX-Terminal-Arcade/issues).
-- There is no App Store app for iPhone and iPad: Apple only lets signed apps from a paid developer account be installed, so the website is the iPhone and iPad app.
+- The Android app is installed on an emulated phone, used there, then installed again over itself as an update would be.
+- The iPhone and iPad app is built unsigned, then started and used on a simulated iPhone. It is not in the App Store (that needs a paid Apple developer account), so installing the `.ipa` needs a sideloading app, which signs it with your own Apple ID; installing from the website needs nothing.
+- The website itself is opened in Chrome on every change: used, installed, run with no connection, at three phone sizes, and with newer browser features removed.
 
 ## How they're made
 
