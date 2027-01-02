@@ -11,7 +11,8 @@ name: Apps
 #   FreeBSD         a .pkg and a plain .tar.gz, built and started inside a FreeBSD machine
 #   Terminal        a one-file terminal edition for Windows, Linux and macOS, and a .pyz that runs anywhere
 #                   Python 3.8 or newer does (FreeBSD and the other BSDs, older Macs, anything else)
-#   Android         an .apk to install directly
+#   Android         an .apk to install directly, signed with one kept key so each release updates the last,
+#                   then installed and used on an emulator
 #   iPhone, iPad    an unsigned .ipa for sideloading apps (AltStore, Sideloadly); or no file at all: the website
 #                   installs as an app (Share, Add to Home Screen) and works offline
 on:
@@ -40,6 +41,23 @@ jobs:
       version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v5
+      - name: The key the Android app is signed with, made the first time
+        if: github.event_name != 'pull_request'
+        env:
+          PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          [ -n "$PASS" ] || { echo "::warning::No ANDROID_KEY_PASSWORD secret, so phones will want the old app removed before each update. The wiki's Apps page shows how to add one."; exit 0; }
+          git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- app/android-key.enc 2>/dev/null || true
+          [ -f app/android-key.enc ] && exit 0
+          [ ${#PASS} -ge 20 ] || { echo "::error::ANDROID_KEY_PASSWORD needs at least 20 characters: the key it protects is kept in public"; exit 1; }
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/key.p12" -alias edx -storepass:env PASS -keyalg RSA -keysize 4096 -validity 14600 -dname "CN=EDX Terminal Arcade, O=E_DX"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASS -in "$RUNNER_TEMP/key.p12" -out "$RUNNER_TEMP/android-key.enc"
+          # kept on main, by itself
+          git checkout -q FETCH_HEAD
+          cp "$RUNNER_TEMP/android-key.enc" app/android-key.enc
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f app/android-key.enc; git commit -qm "The Android signing key, encrypted"; git push origin HEAD:main
+          git checkout -q "$GITHUB_SHA"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
@@ -335,15 +353,33 @@ jobs:
           npm run tauri android init -- --ci
           npm run tauri icon -- icon.png
           # Maven Central sometimes answers 'too many requests': try three times
-          for i in 1 2 3; do npm run tauri android build -- --apk --debug && exit 0; echo "Retrying in 60 s..."; sleep 60; done; exit 1
-      - name: Name it
+          for i in 1 2 3; do npm run tauri android build -- --apk && exit 0; echo "Retrying in 60 s..."; sleep 60; done; exit 1
+      - name: Sign it
+        env:
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          # the key may have been made a moment ago by this run's first job, after this commit
+          if [ "${{ github.event_name }}" != pull_request ]; then git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- app/android-key.enc 2>/dev/null || true; fi
           mkdir -p out
-          cp "$(find app/src-tauri/gen/android -name '*universal*debug*.apk' | head -1)" "out/$(echo "$PRODUCT" | tr ' ' '-')-${{ needs.prepare.outputs.version }}-android.apk"
+          find app/src-tauri/gen/android -name '*.apk' | sort
+          app/android/sign.sh "$(find app/src-tauri/gen/android -name '*universal*release*.apk' | head -1)" "out/$(echo "$PRODUCT" | tr ' ' '-')-${{ needs.prepare.outputs.version }}-android.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: mobile-android
           path: out/
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Use it on an Android phone (an emulator)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash app/android/try.sh out/EDX-Terminal-Arcade-${{ needs.prepare.outputs.version }}-android.apk
 
   ios:
     # iPhone and iPad: built without signing (Apple only signs for its own store), so it is installed with a
