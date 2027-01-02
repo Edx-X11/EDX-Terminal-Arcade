@@ -8,7 +8,8 @@ version=${1:?version} out=${2:?output}
 case $out in /*) ;; *) out=$OLDPWD/$out ;; esac
 exe=EDXArcade
 sdk=iphoneos target=arm64-apple-ios15.0
-[ "${3:-}" = sim ] && sdk=iphonesimulator target=arm64-apple-ios15.0-simulator
+# the simulator runs on the Mac's own processor: Apple Silicon (arm64) or Intel (x86_64)
+[ "${3:-}" = sim ] && sdk=iphonesimulator target=$(uname -m)-apple-ios15.0-simulator
 sys=$(xcrun --sdk $sdk --show-sdk-path)
 w=$(mktemp -d); trap 'rm -rf "$w"' EXIT
 app="$w/Payload/$exe.app"; mkdir -p "$app"
